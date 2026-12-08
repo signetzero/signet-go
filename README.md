@@ -1,6 +1,6 @@
 # Signet Go SDK
 
-Licensing for Go apps: CLI tools, desktop apps (Wails, Fyne), servers and self-hosted
+[Signet](https://signetzero.com/) licensing for Go apps: CLI tools, desktop apps (Wails, Fyne), servers and self-hosted
 software. Activate a key, check it offline whenever you like, re-check it in the
 background, free the seat, and find updates. One file, standard library only.
 

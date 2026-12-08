@@ -186,3 +186,8 @@ The tests run the kit's vectors (`testdata/test-vectors.json`, a copy of the kit
 check that an altered signature is refused, then drive the client against a scripted
 server. Tested with Go 1.27 on Windows, and end to end against a running server: the
 sandbox test keys, then a live license through update, download and revocation.
+
+## Other languages
+
+Signet has SDKs for ten languages, all built on the same client spec: see
+[Signet SDKs](https://signetzero.com/docs/sdks/).

@@ -1,0 +1,228 @@
+{
+  "about": "Signet agent-kit test vectors. Verify every token with the sandbox public key below, expecting product and instance as given. Times are far in the past or future, so check against the real clock. Then feed each response to your re-check handler with a license stored.",
+  "public_key": {
+    "kid": "sandbox",
+    "hex": "3893721c7d1cff9574132054b5218aa18f03bec2f8bd28124e40df45c6d6b539",
+    "pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAOJNyHH0c/5V0EyBUtSGKoY8DvsL4vSgSTkDfRcbWtTk=\n-----END PUBLIC KEY-----\n",
+    "jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "OJNyHH0c_5V0EyBUtSGKoY8DvsL4vSgSTkDfRcbWtTk",
+      "kid": "sandbox",
+      "alg": "EdDSA",
+      "use": "sig"
+    }
+  },
+  "expect": {
+    "product": "test-app",
+    "instance": "machine-1"
+  },
+  "errors": [
+    "malformed",
+    "algorithm",
+    "signature",
+    "expired",
+    "product",
+    "instance"
+  ],
+  "tokens": [
+    {
+      "name": "valid",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6InNhbmRib3giLCJ0eXAiOiJKV1QifQ.eyJrZXkiOiJURVNULVZBTElEIiwicHJvZHVjdCI6InRlc3QtYXBwIiwicGxhbiI6InBybyIsImVudGl0bGVtZW50cyI6WyJwcm8iXSwiaW5zdGFuY2UiOiJtYWNoaW5lLTEiLCJleHBpcmVzX2F0Ijo0MDk5ODUyODAwLCJpYXQiOjE3OTg3NjE2MDAsImV4cCI6NDEwMjQ0NDgwMH0._zFZzeITF8Y67k-KKdatBqqezSnIxozsEwFolzTa8JWW0cuKfqswZMoRGFwdc3b3MgCCmqluDBHVxeq5-pdWCA",
+      "valid": true,
+      "note": "Active. Entitlements: [\"pro\"]."
+    },
+    {
+      "name": "lifetime",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6InNhbmRib3giLCJ0eXAiOiJKV1QifQ.eyJrZXkiOiJURVNULUxJRkVUSU1FIiwicHJvZHVjdCI6InRlc3QtYXBwIiwicGxhbiI6InBybyIsImVudGl0bGVtZW50cyI6WyJwcm8iXSwiaW5zdGFuY2UiOiJtYWNoaW5lLTEiLCJleHBpcmVzX2F0IjpudWxsLCJpYXQiOjE3OTg3NjE2MDB9.eFG_oe0Jv4ZrAf4w2Fj_lZavYvai5vtFcWIEiXxqFx7jbgmuzDoHsTpFsdvCQoIk-77dd8kD9zS-pve386zOBQ",
+      "valid": true,
+      "note": "No exp claim: the license never expires. Must be accepted."
+    },
+    {
+      "name": "in-grace",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6InNhbmRib3giLCJ0eXAiOiJKV1QifQ.eyJrZXkiOiJURVNULVZBTElEIiwicHJvZHVjdCI6InRlc3QtYXBwIiwicGxhbiI6InBybyIsImVudGl0bGVtZW50cyI6WyJwcm8iXSwiaW5zdGFuY2UiOiJtYWNoaW5lLTEiLCJleHBpcmVzX2F0Ijo5NDY2ODQ4MDAsImlhdCI6MTc5ODc2MTYwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.AjTXpBZmBuZxGk7CgI7k75lYKaEWzZO5I_4UZryL0NA12Sbacno3BbzK4PwOQL4E4jkSGwg9b2hrn-w16dvuDA",
+      "valid": true,
+      "note": "expires_at is in the past but exp (expiry + grace) is not: still active. You may show a renewal notice."
+    },
+    {
+      "name": "expired",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6InNhbmRib3giLCJ0eXAiOiJKV1QifQ.eyJrZXkiOiJURVNULUVYUElSRUQiLCJwcm9kdWN0IjoidGVzdC1hcHAiLCJwbGFuIjoicHJvIiwiZW50aXRsZW1lbnRzIjpbInBybyJdLCJpbnN0YW5jZSI6Im1hY2hpbmUtMSIsImV4cGlyZXNfYXQiOjk0NDA5MjgwMCwiaWF0IjoxNzk4NzYxNjAwLCJleHAiOjk0NjY4NDgwMH0.an_LIO9HhFMYcAgWrs18Fw6A5fzuDRphdu-YRFM6zkdSNPLX9NLH9J88wQHJbxMnrAIEIoU_Rw7kfYB1_rc0BQ",
+      "valid": false,
+      "error": "expired",
+      "note": "exp is in the past: grace is over."
+    },
+    {
+      "name": "wrong-product",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6InNhbmRib3giLCJ0eXAiOiJKV1QifQ.eyJrZXkiOiJURVNULVZBTElEIiwicHJvZHVjdCI6Im90aGVyLWFwcCIsInBsYW4iOiJwcm8iLCJlbnRpdGxlbWVudHMiOlsicHJvIl0sImluc3RhbmNlIjoibWFjaGluZS0xIiwiZXhwaXJlc19hdCI6NDA5OTg1MjgwMCwiaWF0IjoxNzk4NzYxNjAwLCJleHAiOjQxMDI0NDQ4MDB9.xxP20CpFo78JZ8i9jZB8qJqYrhZPBHbvegWr7MXAtkA2qmiEpd3sxe58_1_tw0IwqVTDqPlGth2mh6TnKoyDBQ",
+      "valid": false,
+      "error": "product",
+      "note": "Signed correctly, but for another product."
+    },
+    {
+      "name": "wrong-instance",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6InNhbmRib3giLCJ0eXAiOiJKV1QifQ.eyJrZXkiOiJURVNULVZBTElEIiwicHJvZHVjdCI6InRlc3QtYXBwIiwicGxhbiI6InBybyIsImVudGl0bGVtZW50cyI6WyJwcm8iXSwiaW5zdGFuY2UiOiJtYWNoaW5lLTIiLCJleHBpcmVzX2F0Ijo0MDk5ODUyODAwLCJpYXQiOjE3OTg3NjE2MDAsImV4cCI6NDEwMjQ0NDgwMH0.I9Qs9NKHr8aEbD1npH7Voolsw4X5UtsThkAlxqi1w5yrtSsdbpGIizfY44eOeIGtbusueDZm8wbNlmEmtE75BQ",
+      "valid": false,
+      "error": "instance",
+      "note": "Signed correctly, but for another machine or site."
+    },
+    {
+      "name": "tampered-claims",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6InNhbmRib3giLCJ0eXAiOiJKV1QifQ.eyJrZXkiOiJURVNULVZBTElEIiwicHJvZHVjdCI6InRlc3QtYXBwIiwicGxhbiI6InBybyIsImVudGl0bGVtZW50cyI6WyJwcm8iLCJlbnRlcnByaXNlIl0sImluc3RhbmNlIjoibWFjaGluZS0xIiwiZXhwaXJlc19hdCI6NDA5OTg1MjgwMCwiaWF0IjoxNzk4NzYxNjAwLCJleHAiOjQxMDI0NDQ4MDB9._zFZzeITF8Y67k-KKdatBqqezSnIxozsEwFolzTa8JWW0cuKfqswZMoRGFwdc3b3MgCCmqluDBHVxeq5-pdWCA",
+      "valid": false,
+      "error": "signature",
+      "note": "Claims edited after signing."
+    },
+    {
+      "name": "tampered-signature",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6InNhbmRib3giLCJ0eXAiOiJKV1QifQ.eyJrZXkiOiJURVNULVZBTElEIiwicHJvZHVjdCI6InRlc3QtYXBwIiwicGxhbiI6InBybyIsImVudGl0bGVtZW50cyI6WyJwcm8iXSwiaW5zdGFuY2UiOiJtYWNoaW5lLTEiLCJleHBpcmVzX2F0Ijo0MDk5ODUyODAwLCJpYXQiOjE3OTg3NjE2MDAsImV4cCI6NDEwMjQ0NDgwMH0._jFZzeITF8Y67k-KKdatBqqezSnIxozsEwFolzTa8JWW0cuKfqswZMoRGFwdc3b3MgCCmqluDBHVxeq5-pdWCA",
+      "valid": false,
+      "error": "signature",
+      "note": "One bit of the signature flipped."
+    },
+    {
+      "name": "wrong-key",
+      "token": "eyJhbGciOiJFZERTQSIsImtpZCI6InNhbmRib3giLCJ0eXAiOiJKV1QifQ.eyJrZXkiOiJURVNULVZBTElEIiwicHJvZHVjdCI6InRlc3QtYXBwIiwicGxhbiI6InBybyIsImVudGl0bGVtZW50cyI6WyJwcm8iXSwiaW5zdGFuY2UiOiJtYWNoaW5lLTEiLCJleHBpcmVzX2F0Ijo0MDk5ODUyODAwLCJpYXQiOjE3OTg3NjE2MDAsImV4cCI6NDEwMjQ0NDgwMH0.sGftGgxVvpPKCudqfK1tX57Mh_WEVX3JpNsrWMZXMMQtGjnEoFQzx8Q2WLNvH_ZNlkZd7LHyqdyyWLCAlKY9DA",
+      "valid": false,
+      "error": "signature",
+      "note": "Signed by a different key that claims the same kid."
+    },
+    {
+      "name": "alg-none",
+      "token": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJrZXkiOiJURVNULVZBTElEIiwicHJvZHVjdCI6InRlc3QtYXBwIiwicGxhbiI6InBybyIsImVudGl0bGVtZW50cyI6WyJwcm8iXSwiaW5zdGFuY2UiOiJtYWNoaW5lLTEiLCJleHBpcmVzX2F0Ijo0MDk5ODUyODAwLCJpYXQiOjE3OTg3NjE2MDAsImV4cCI6NDEwMjQ0NDgwMH0.",
+      "valid": false,
+      "error": "algorithm",
+      "note": "Unsigned token. Only EdDSA is ever accepted."
+    },
+    {
+      "name": "alg-hs256",
+      "token": "eyJhbGciOiJIUzI1NiIsImtpZCI6InNhbmRib3giLCJ0eXAiOiJKV1QifQ.eyJrZXkiOiJURVNULVZBTElEIiwicHJvZHVjdCI6InRlc3QtYXBwIiwicGxhbiI6InBybyIsImVudGl0bGVtZW50cyI6WyJwcm8iXSwiaW5zdGFuY2UiOiJtYWNoaW5lLTEiLCJleHBpcmVzX2F0Ijo0MDk5ODUyODAwLCJpYXQiOjE3OTg3NjE2MDAsImV4cCI6NDEwMjQ0NDgwMH0.vTdzyUEdIQuTFotPfI9TQE_Kl0vSNgjiNg8s9navjZc",
+      "valid": false,
+      "error": "algorithm",
+      "note": "HMAC keyed with the public key's PEM: the classic algorithm-confusion attack. Only EdDSA is ever accepted."
+    },
+    {
+      "name": "malformed",
+      "token": "not-a-token",
+      "valid": false,
+      "error": "malformed",
+      "note": "Not three dot-separated parts."
+    }
+  ],
+  "validate_responses": [
+    {
+      "name": "ok-valid-token",
+      "status_code": 200,
+      "body": {
+        "status": "ok",
+        "token": "eyJhbGciOiJFZERTQSIsImtpZCI6InNhbmRib3giLCJ0eXAiOiJKV1QifQ.eyJrZXkiOiJURVNULVZBTElEIiwicHJvZHVjdCI6InRlc3QtYXBwIiwicGxhbiI6InBybyIsImVudGl0bGVtZW50cyI6WyJwcm8iXSwiaW5zdGFuY2UiOiJtYWNoaW5lLTEiLCJleHBpcmVzX2F0Ijo0MDk5ODUyODAwLCJpYXQiOjE3OTg3NjE2MDAsImV4cCI6NDEwMjQ0NDgwMH0._zFZzeITF8Y67k-KKdatBqqezSnIxozsEwFolzTa8JWW0cuKfqswZMoRGFwdc3b3MgCCmqluDBHVxeq5-pdWCA"
+      },
+      "action": "replace",
+      "note": "Store the new token: it carries renewals and plan changes."
+    },
+    {
+      "name": "ok-unverifiable-token",
+      "status_code": 200,
+      "body": {
+        "status": "ok",
+        "token": "eyJhbGciOiJFZERTQSIsImtpZCI6InNhbmRib3giLCJ0eXAiOiJKV1QifQ.eyJrZXkiOiJURVNULVZBTElEIiwicHJvZHVjdCI6InRlc3QtYXBwIiwicGxhbiI6InBybyIsImVudGl0bGVtZW50cyI6WyJwcm8iLCJlbnRlcnByaXNlIl0sImluc3RhbmNlIjoibWFjaGluZS0xIiwiZXhwaXJlc19hdCI6NDA5OTg1MjgwMCwiaWF0IjoxNzk4NzYxNjAwLCJleHAiOjQxMDI0NDQ4MDB9._zFZzeITF8Y67k-KKdatBqqezSnIxozsEwFolzTa8JWW0cuKfqswZMoRGFwdc3b3MgCCmqluDBHVxeq5-pdWCA"
+      },
+      "action": "keep",
+      "note": "The token fails the signature step (claims edited after signing). An answer that fails verification is no answer. Keep the stored license."
+    },
+    {
+      "name": "ok-without-token",
+      "status_code": 200,
+      "body": {
+        "status": "ok"
+      },
+      "action": "keep",
+      "note": "Nothing to verify. Keep the stored license."
+    },
+    {
+      "name": "revoked",
+      "status_code": 200,
+      "body": {
+        "status": "revoked"
+      },
+      "action": "drop",
+      "note": "Definitive: remove the license."
+    },
+    {
+      "name": "refunded",
+      "status_code": 200,
+      "body": {
+        "status": "refunded"
+      },
+      "action": "drop",
+      "note": "Definitive: remove the license."
+    },
+    {
+      "name": "not-activated",
+      "status_code": 404,
+      "body": {
+        "detail": "Instance not activated"
+      },
+      "action": "drop",
+      "note": "This machine or site was deactivated (seat freed elsewhere)."
+    },
+    {
+      "name": "unknown-key",
+      "status_code": 404,
+      "body": {
+        "detail": "Unknown license key for this product"
+      },
+      "action": "drop",
+      "note": "The key no longer exists for this product."
+    },
+    {
+      "name": "route-not-found",
+      "status_code": 404,
+      "body": {
+        "detail": "Not Found"
+      },
+      "action": "keep",
+      "note": "A 404 without one of the two license answers is server trouble, not a verdict."
+    },
+    {
+      "name": "throttled",
+      "status_code": 429,
+      "body": {
+        "detail": "Too many requests"
+      },
+      "action": "keep",
+      "note": "Retry later."
+    },
+    {
+      "name": "server-error",
+      "status_code": 500,
+      "body": {
+        "detail": "Internal Server Error"
+      },
+      "action": "keep",
+      "note": "Retry in a few hours."
+    },
+    {
+      "name": "unavailable",
+      "status_code": 503,
+      "body": {
+        "detail": "Service unavailable"
+      },
+      "action": "keep",
+      "note": "Retry in a few hours."
+    },
+    {
+      "name": "network-error",
+      "status_code": null,
+      "body": null,
+      "action": "keep",
+      "note": "Offline. Keep working, retry later."
+    },
+    {
+      "name": "captive-portal",
+      "status_code": 200,
+      "body": "<html><body>Sign in to the hotel Wi-Fi</body></html>",
+      "action": "keep",
+      "note": "Not JSON. No answer."
+    }
+  ]
+}
